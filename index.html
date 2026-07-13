@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Luxury Welcome Experience</title>
+    <!-- ลิงก์ไฟล์ CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- ฟอนต์โล่ง โปร่ง หรูหรา เหมาะกับความเริส -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Prompt:wght@200;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- พื้นหลังเอฟเฟกต์ละอองดาวระยิบระยับ -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    <div class="glow-orb"></div>
+
+    <div class="wrapper">
+        <!-- กล่องกระจกแก้วคริสตัลฝั่งซ้าย (Glassmorphic Card) -->
+        <div class="glass-card">
+            <div class="brand-title">WELCOME</div>
+            <h2>ยินดีต้อนรับ</h2>
+            <p class="tagline">เข้าสู่ระบบเพื่อพบความเริสระดับพรีเมียม...</p>
+            
+            <div class="input-wrapper">
+                <input type="text" id="usernameInput" placeholder="กรุณากรอกชื่อของคุณ..." autocomplete="off">
+                <span class="input-border-glow"></span>
+            </div>
+
+            <button onclick="revealTheGrandWelcome()">
+                <span>ต้อนรับ!</span>
+            </button>
+        </div>
+
+        <!-- กล่องแสดงผลฝั่งขวา (เปิดตัวแบบอลังการ) -->
+        <div id="grandDisplay" class="grand-display">
+            <div class="luxury-icon">✨</div>
+            <h1 id="welcomeGreeting"></h1>
+            <p class="sub-welcome">เว็บไซต์เปิดแล้ว! เราพร้อมมอบความเริสที่สุดให้กับคุณ</p>
+        </div>
+    </div>
+
+    <script>
+        function revealTheGrandWelcome() {
+            const inputName = document.getElementById('usernameInput').value.trim();
+            const grandDisplay = document.getElementById('grandDisplay');
+            const welcomeGreeting = document.getElementById('welcomeGreeting');
+
+            if (inputName !== "") {
+                // ใส่ข้อความต้อนรับแบบสับ แบบเริส
+                welcomeGreeting.innerHTML = `สวัสดีคุณ <span class="highlight-name">${inputName}</span><br>ขอต้อนรับสู่โลกแห่ง<br>ความเริสระดับพรีเมียม!`;
+                
+                // สั่งให้กล่องข้อความฝั่งขวาแสดงผลด้วยอนิเมชั่นอลังการ
+                grandDisplay.classList.add('active');
+                
+                // สร้างเอฟเฟกต์สะเทือนหน้าจอเล็กน้อยเพื่อความตื่นตาตื่นใจ
+                grandDisplay.style.animation = 'none';
+                setTimeout(() => {
+                    grandDisplay.style.animation = 'revealRight 1s cubic-bezier(0.19, 1, 0.22, 1) forwards';
+                }, 10);
+            } else {
+                alert("อุ๊ย! กรุณากรอกชื่อก่อนเพื่อรับความเริสระดับพรีเมียมนะคะ");
+            }
+        }
+    </script>
+</body>
+</html>
